@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lootlabs Key Validation</title>
+</head>
+<body>
+    <h1>Enter Lootlabs Key</h1>
+    <form id="keyForm">
+        <input type="text" id="lootKey" placeholder="Enter your Lootlabs Key" required>
+        <button type="submit">Validate Key</button>
+    </form>
+    <p id="message"></p>
+
+    <script>
+        const form = document.getElementById('keyForm');
+        const message = document.getElementById('message');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const key = document.getElementById('lootKey').value;
+            if (!key) {
+                message.textContent = 'Please enter a key.';
+                return;
+            }
+            
+            // Send key to backend for validation
+            const response = await fetch('/validate', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ key })
+            });
+
+            const result = await response.json();
+            if (result.valid) {
+                message.textContent = 'Key is valid. KEY file created.';
+            } else {
+                message.textContent = 'Invalid key.';
+            }
+        });
+    </script>
+</body>
+</html>
